@@ -1,8 +1,8 @@
 .PHONY: install test up run
 install:
-	python -m pip install -r requirements.txt
+	python3 -m pip install -r requirements.txt
 test:
-	python -m unittest tests.test_model
+	python3 -m unittest tests.test_model
 up:
 	docker compose up --build -d --wait --wait-timeout 300
 run:

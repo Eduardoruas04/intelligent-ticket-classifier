@@ -46,6 +46,8 @@ def benchmark() -> None:
         if score > best:
             best = score
             joblib.dump(search.best_estimator_, "data/experiment.joblib")
+            restored = joblib.load("data/experiment.joblib")
+            np.testing.assert_array_equal(restored.predict(text[valid]), predicted)
             labels = np.unique(data.category)
             matrix = confusion_matrix(data.category[valid], predicted, labels=labels)
             print(classification_report(data.category[valid], predicted, zero_division=0))
@@ -54,6 +56,8 @@ def benchmark() -> None:
     plt.tight_layout()
     plt.savefig("data/validation.png")
     joblib.dump(load(), "data/triage-v1.joblib", compress=3)
+    if joblib.load("data/triage-v1.joblib") != load():
+        raise ValueError("Modelo divergente após serialização")
 
 
 if __name__ == "__main__":

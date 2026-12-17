@@ -53,10 +53,16 @@ python3 benchmark.py
 
 O treino substitui pesos e métricas locais. Revise a versão antes de distribuir. O experimento complementar usa Scikit-learn, NLTK, Pandas, NumPy, Matplotlib e Seaborn. Ele exporta dois arquivos Joblib em data/ quando executado. Carregue apenas artefatos confiáveis.
 
-**Limites e evolução** • quatro testes e o treino portátil foram executados. O experimento Scikit-learn, Joblib e Streamlit ainda não foram executados. A próxima validação deve usar textos reais anonimizados com autorização e separação temporal.
+## Validação local
+
+Os seis testes passaram, incluindo a rejeição de pesos corrompidos e o treino em uma amostra reduzida. Cobertura parcial de 223/236 linhas (94,49%) em `dataset.py`, `train.py`, `triage/domain.py` e `triage/inference.py`.
+
+O retreino completo em clone separado reproduziu o JSON byte a byte. Apenas a duração da vetorização e pontuação mudou nas métricas. O LinearSVM atingiu F1 macro de 88,20% na validação e 90,46% no teste reservado. O benchmark Scikit-learn com verificação dos arquivos Joblib está configurado no CI e aguarda execução, assim como a interface Streamlit.
+
+Medição dos testes de domínio com `sys.monitoring` e linhas executáveis do módulo `trace` no CPython 3.14.4. A instalação completa em Python 3.12 e a cobertura com pytest-cov aguardam validação.
 
 ## Validação e contribuição
 
-O fluxo [.github/workflows/ci.yml](.github/workflows/ci.yml) está configurado para push e pull request. A validação de containers e a captura da interface dependem de execução em ambiente com rede e Docker. Consulte [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [alterações](CHANGELOG.md).
+O fluxo [.github/workflows/ci.yml](.github/workflows/ci.yml) está configurado para push e pull request. Em pushes na main ou em tags v*, a publicação no GHCR usa o SHA do commit após os testes e a análise da imagem. A validação de containers e a captura da interface dependem de execução em ambiente com rede e Docker. Consulte [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [alterações](CHANGELOG.md).
 
 Eduardo de Brito Ruas • Engenharia da Computação — Universidade de Brasília (UnB) • [MIT](LICENSE)

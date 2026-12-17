@@ -43,7 +43,10 @@ def generate(seed: int = 71) -> list[dict]:
     rng = Random(seed)
     rows: list[dict] = []
     seen: set[str] = set()
-    pick = lambda options: rng.choice(options.split("|"))
+
+    def pick(options: str) -> str:
+        return rng.choice(options.split("|"))
+
     while len(rows) < 16000:
         index = rng.randrange(10)
         category = list(TEAMS)[index]

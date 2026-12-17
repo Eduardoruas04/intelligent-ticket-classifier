@@ -28,11 +28,11 @@ Abra [http://127.0.0.1:8502](http://127.0.0.1:8502). Para encerrar preservando v
 
 ## Execução local
 
-Use Python 3.12, venv e pip em Linux. Os testes de domínio usam a biblioteca padrão.
+Use uv e Make em Linux. Os testes de domínio usam a biblioteca padrão.
 
 ~~~bash
-python3 -m venv .venv
-source .venv/bin/activate
+uv venv --python 3.12 --seed .venv312
+source .venv312/bin/activate
 make install
 make test
 python3 dataset.py
@@ -55,14 +55,23 @@ O treino substitui pesos e métricas locais. Revise a versão antes de distribui
 
 ## Validação local
 
-Os seis testes passaram, incluindo a rejeição de pesos corrompidos e o treino em uma amostra reduzida. Cobertura parcial de 223/236 linhas (94,49%) em `dataset.py`, `train.py`, `triage/domain.py` e `triage/inference.py`.
+Python 3.12.16 no Ubuntu, com pytest-cov e Docker Compose. Os seis testes passaram com 202 de 211 instruções cobertas (95,73%) em `dataset.py`, `train.py` e `triage/`. A auditoria do modelo 1.0.0 confirmou a acurácia nos 2.319 exemplos reservados. O Streamlit classificou o exemplo de impressora.
 
-O retreino completo em clone separado reproduziu o JSON byte a byte. Apenas a duração da vetorização e pontuação mudou nas métricas. O LinearSVM atingiu F1 macro de 88,20% na validação e 90,46% no teste reservado. O benchmark Scikit-learn com verificação dos arquivos Joblib está configurado no CI e aguarda execução, assim como a interface Streamlit.
+O benchmark independente do Scikit-learn selecionou hiperparâmetros com três partições por família e avaliou 2.517 exemplos de validação.
 
-Medição dos testes de domínio com `sys.monitoring` e linhas executáveis do módulo `trace` no CPython 3.14.4. A instalação completa em Python 3.12 e a cobertura com pytest-cov aguardam validação.
+| Estimador | F1 macro |
+|---|---:|
+| DummyClassifier | 1,81% |
+| LogisticRegression | 89,02% |
+| MultinomialNB | 86,74% |
+| LinearSVC (C = 0,5) | 89,89% |
+
+O Joblib preservou as previsões do melhor pipeline e o conteúdo do modelo portátil após a recarga. A API usa o modelo portátil. [Matriz de confusão da validação](docs/validation.png).
+
+![Captura da aplicação em Chromium](docs/interface.png)
 
 ## Validação e contribuição
 
-O fluxo [.github/workflows/ci.yml](.github/workflows/ci.yml) está configurado para push e pull request. Em pushes na main ou em tags v*, a publicação no GHCR usa o SHA do commit após os testes e a análise da imagem. A validação de containers e a captura da interface dependem de execução em ambiente com rede e Docker. Consulte [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [alterações](CHANGELOG.md).
+O fluxo [.github/workflows/ci.yml](.github/workflows/ci.yml) está configurado para push e pull request. Em pushes na main ou em tags v*, a publicação no GHCR usa o SHA do commit após os testes e a análise da imagem. Consulte [contribuição](CONTRIBUTING.md), [segurança](SECURITY.md) e [alterações](CHANGELOG.md).
 
 Eduardo de Brito Ruas • Engenharia da Computação — Universidade de Brasília (UnB) • [MIT](LICENSE)

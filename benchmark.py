@@ -4,7 +4,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import seaborn as sns
-from nltk.tokenize import wordpunct_tokenize
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
@@ -14,6 +13,7 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import FeatureUnion, Pipeline
 from sklearn.svm import LinearSVC
 
+from tokenization import tokenize
 from triage.domain import normalize
 from triage.inference import load
 
@@ -25,7 +25,7 @@ def benchmark() -> None:
     train = data.family < 14
     valid = data.family.between(14, 16)
     features = FeatureUnion([
-        ("word", TfidfVectorizer(preprocessor=normalize, tokenizer=wordpunct_tokenize,
+        ("word", TfidfVectorizer(preprocessor=normalize, tokenizer=tokenize,
                                  token_pattern=None, ngram_range=(1, 2), min_df=3)),
         ("char", TfidfVectorizer(preprocessor=normalize, analyzer="char_wb",
                                  ngram_range=(3, 5), min_df=4)),

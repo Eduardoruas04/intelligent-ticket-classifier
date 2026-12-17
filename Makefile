@@ -1,6 +1,6 @@
 .PHONY: install test up run
 install:
-	python3 -m pip install -r requirements.txt
+	python3 -m pip install -r requirements-dev.txt
 test:
 	python3 -m unittest tests.test_model
 up:

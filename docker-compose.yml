@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8502:8502"
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]

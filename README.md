@@ -55,7 +55,7 @@ O treino substitui pesos e métricas locais. Revise a versão antes de distribui
 
 ## Validação local
 
-Python 3.12.16 no Ubuntu, com pytest-cov e Docker Compose. Os seis testes passaram com 202 de 211 instruções cobertas (95,73%) em `dataset.py`, `train.py` e `triage/`. A auditoria do modelo 1.0.0 confirmou a acurácia nos 2.319 exemplos reservados. O Streamlit classificou o exemplo de impressora.
+Python 3.12.16 no Ubuntu, com pytest-cov e Docker Compose. Os seis testes passaram com 203 de 212 instruções cobertas (95,75%) em `dataset.py`, `train.py` e `triage/`. A auditoria do modelo 1.0.0 confirmou a acurácia nos 2.319 exemplos reservados. O Streamlit classificou o exemplo de impressora.
 
 O benchmark independente do Scikit-learn selecionou hiperparâmetros com três partições por família e avaliou 2.517 exemplos de validação.
 

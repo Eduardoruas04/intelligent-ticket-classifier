@@ -93,3 +93,5 @@ jobs:
           image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
           docker tag local/app:ci "$image"
           docker push "$image"
+          docker pull "$image"
+          docker image inspect "$image" --format '{{index .RepoDigests 0}}'

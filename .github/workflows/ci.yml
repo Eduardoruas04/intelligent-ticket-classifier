@@ -33,7 +33,7 @@ jobs:
           name: validation
           path: data/validation.png
           if-no-files-found: error
-      - run: docker build -t local/app:ci .
+      - run: docker build --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" -t local/app:ci .
       - run: make up
       - run: curl --fail http://127.0.0.1:8502/_stcore/health
       - name: Capture browser view
@@ -92,6 +92,14 @@ jobs:
           docker load -i image.tar
           image="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
           docker tag local/app:ci "$image"
-          docker push "$image"
+          docker push --platform linux/amd64 "$image"
           docker pull "$image"
           docker image inspect "$image" --format '{{index .RepoDigests 0}}'
+      - name: Inspect package visibility and repository association
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "users/$GITHUB_REPOSITORY_OWNER/packages/container/${GITHUB_REPOSITORY#*/}" \
+            --jq '{name,visibility,repository:.repository.full_name,version_count}'
+
